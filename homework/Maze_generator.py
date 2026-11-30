@@ -11,8 +11,7 @@ columns = 10
 pen = t.Turtle()
 pen.shape("square")
 pen.pencolor("black")
-Screen = t.TurtleScreen(500,500)
-Screen.tracer(0)
+pen.speed(0)
 
 
 # Making the pen
@@ -45,6 +44,16 @@ def sectors():
                 master[rows_list].append(0)
             else:
                 master[rows_list].append(spot)
+    
+    for i in master:
+        for s in range(1, 11):
+            if master[s] == 1 and master[s-1] == 1 and master[s+1] == 1:
+                master[s].replace(1,0)
+    for i in master:
+        for s in range(1,11):
+            if master[s] == 0 and master[s-1] == 0 and master[s+1] == 0:
+                master[s].replace(0,1)
+    print(master)
     return master
         
 
@@ -94,14 +103,16 @@ def path():
         pen.forward(50)
 
     pen.setheading(90)
-    for i in range(3):
+    for i in range(2):
         square(pen,"white")
         pen.forward(50)
+    pen.backward(50)
 
     pen.setheading(0)
-    for i in range(5):
+    for i in range(4):
         square(pen,"white")
         pen.forward(50)
+    pen.backward(50)
 
     pen.setheading(270)
     for i in range(5):
@@ -116,7 +127,7 @@ def path():
     pen.setheading(270)
     for i in range(8):
         square(pen,"white")
-        pen.forward(400)
+        pen.forward(50)
 
 
 
