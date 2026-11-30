@@ -8,15 +8,27 @@ import random
 rows = 10
 columns = 10
 
+pen = t.Turtle()
+pen.shape("square")
+pen.pencolor("black")
+Screen = t.TurtleScreen(500,500)
+Screen.tracer(0)
+
+
 # Making the pen
 
 
-pen = t.Turtle()
-pen.shape("square")
-pen.pensize("25")
-pen.pencolor("black")
-
-
+def border_setup():
+    border = t.Turtle()
+    border.pensize(50)
+    border.teleport(-275, 275)
+    border.forward(600)
+    border.right(90)
+    border.forward(600)
+    border.right(90)
+    border.forward(600)
+    border.right(90)
+    border.forward(600)
 
 
 
@@ -35,61 +47,80 @@ def sectors():
                 master[rows_list].append(spot)
     return master
         
-        
+
+def square(p,c):
+    p.fillcolor(c)
+    p.begin_fill()
+    for i in range(4):
+        p.forward(50)
+        p.left(90)
+    p.end_fill()
+    
+
+
+
+
+
+
 def draw(master):
-    for i in range(rows):
+    for i in range(rows+1):
         pen.penup()
-        pen.goto(-500, 525 - (i * 25))
+        pen.goto(-250, 200 - (i * 50))
         pen.setheading(0)
         rows_list = i - 1  
         for i in master[rows_list]:
             if i == 0:
                 pen.penup()
-                pen.forward(25)
+                pen.forward(50)
             elif i == 1:
                 pen.pendown()
-                pen.pencolor("black")
-                pen.forward(25)
+                square(pen, "black")
+                pen.forward(50)
 
 def path():
     pen.penup()
-    pen.goto(-475,500)
+    pen.goto(-250,300)
     pen.color("white")
     pen.pendown()
 
     pen.setheading(270)
-    pen.forward(50)
+    for i in range(1,6):
+        square(pen, "white")
+        pen.forward(50)
 
     pen.setheading(0)
-    pen.forward(75)
-
-    pen.setheading(270)
-    pen.forward(50)
-
-    pen.setheading(180)
-    pen.forward(50)
-
-    pen.setheading(270)
-    pen.forward(100)
-
-    pen.setheading(0)
-    pen.forward(50)
+    for i in range(5):
+        square(pen,"white")
+        pen.forward(50)
 
     pen.setheading(90)
-    pen.forward(50)
+    for i in range(3):
+        square(pen,"white")
+        pen.forward(50)
 
     pen.setheading(0)
-    pen.forward(75)
-
-    pen.setheading(90)
-    pen.forward(50)
-
-    pen.setheading(0)
-    pen.forward(50)
+    for i in range(5):
+        square(pen,"white")
+        pen.forward(50)
 
     pen.setheading(270)
-    pen.forward(200)
+    for i in range(5):
+        square(pen, "white")
+        pen.forward(50)
 
+    pen.setheading(0)
+    for i in range(2):
+        square(pen, "white")
+        pen.forward(50)
+
+    pen.setheading(270)
+    for i in range(8):
+        square(pen,"white")
+        pen.forward(400)
+
+
+
+border_setup()
 # building the master list
 
 master = sectors()
