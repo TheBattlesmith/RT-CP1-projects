@@ -19,6 +19,7 @@ pen.speed(0)
 
 def border_setup():
     border = t.Turtle()
+    border.speed(0)
     border.pensize(50)
     border.teleport(-275, 275)
     border.forward(600)
@@ -35,27 +36,23 @@ def sectors():
     master = [[],[],[],[],[],[],[],[],[],[]]
     for i in range(rows):
 
-        rows_list = i - 1
+        rows_list = i - 2
 
-        for i in range(columns):
+        for i in range(columns+1):
             spot = random.randint(0,1)
 
-            if master[rows_list] == 1:
+            if master[rows_list-1] == 1:
                 master[rows_list].append(0)
             else:
                 master[rows_list].append(spot)
     
-    for i in master:
-        for s in range(1, 11):
-            if master[s] == 1 and master[s-1] == 1 and master[s+1] == 1:
-                master[s].replace(1,0)
-    for i in master:
-        for s in range(1,11):
-            if master[s] == 0 and master[s-1] == 0 and master[s+1] == 0:
-                master[s].replace(0,1)
+
     print(master)
+
+
     return master
-        
+
+
 
 def square(p,c):
     p.fillcolor(c)
@@ -79,7 +76,8 @@ def draw(master):
         rows_list = i - 1  
         for i in master[rows_list]:
             if i == 0:
-                pen.penup()
+                pen.pendown()
+                square(pen, "white")
                 pen.forward(50)
             elif i == 1:
                 pen.pendown()
@@ -89,7 +87,7 @@ def draw(master):
 def path():
     pen.penup()
     pen.goto(-250,300)
-    pen.color("white")
+    pen.color("black")
     pen.pendown()
 
     pen.setheading(270)
@@ -123,22 +121,44 @@ def path():
     for i in range(2):
         square(pen, "white")
         pen.forward(50)
+    pen.left(90)
+    pen.forward(50)
 
     pen.setheading(270)
-    for i in range(8):
+    for i in range(5):
         square(pen,"white")
         pen.forward(50)
 
+retry = False
+while retry == False:
+    
+    border_setup()
+    # building the master list
+    t.tracer(0)
+    master = sectors()
 
+    # Calling the master list and drawing 
 
-border_setup()
-# building the master list
+    draw(master)
+    path()
 
-master = sectors()
+    yep = ["yep", "yes", "y"]
+    nope = ["nope", "no", "n"]
 
-# Calling the master list and drawing 
+    while True:
+        try:
+            good = input("Is this maze adiquate (Y/N).").lower()
+            if good not in yep and good not in nope:
+                raise TypeError("that wasn't an option")
+        except:
+            print("That wasn't an option")
+        else:
+            break
 
-draw(master)
-path()
-
+    if good in yep:
+        print("Great! Bye.")
+        retry = True
+    if good in nope:
+        print("Okay, we'll rerun the program for you.")
+    t.update()
 t.exitonclick() 
