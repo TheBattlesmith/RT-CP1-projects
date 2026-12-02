@@ -5,8 +5,8 @@ import random
 
 # getting the rows and columns numbers
 
-rows = 10
-columns = 10
+rows = 20
+columns = 20
 
 pen = t.Turtle()
 pen.shape("square")
@@ -22,18 +22,18 @@ def border_setup():
     border.speed(0)
     border.pensize(50)
     border.teleport(-275, 275)
-    border.forward(600)
+    border.forward(575)
     border.right(90)
-    border.forward(600)
+    border.forward(575)
     border.right(90)
-    border.forward(600)
+    border.forward(575)
     border.right(90)
-    border.forward(600)
+    border.forward(575)
 
 
 
 def sectors():
-    master = [[],[],[],[],[],[],[],[],[],[]]
+    master = [[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]
     for i in range(rows):
 
         rows_list = i - 2
@@ -58,7 +58,7 @@ def square(p,c):
     p.fillcolor(c)
     p.begin_fill()
     for i in range(4):
-        p.forward(50)
+        p.forward(25)
         p.left(90)
     p.end_fill()
     
@@ -71,18 +71,18 @@ def square(p,c):
 def draw(master):
     for i in range(rows+1):
         pen.penup()
-        pen.goto(-250, 200 - (i * 50))
+        pen.goto(-250, 225 - (i * 25))
         pen.setheading(0)
         rows_list = i - 1  
         for i in master[rows_list]:
             if i == 0:
                 pen.pendown()
                 square(pen, "white")
-                pen.forward(50)
+                pen.forward(25)
             elif i == 1:
                 pen.pendown()
                 square(pen, "black")
-                pen.forward(50)
+                pen.forward(25)
 
 def path():
     pen.penup()
@@ -91,43 +91,43 @@ def path():
     pen.pendown()
 
     pen.setheading(270)
-    for i in range(1,6):
+    for i in range(1,12):
         square(pen, "white")
-        pen.forward(50)
+        pen.forward(25)
 
     pen.setheading(0)
-    for i in range(5):
+    for i in range(10):
         square(pen,"white")
-        pen.forward(50)
+        pen.forward(25)
 
     pen.setheading(90)
-    for i in range(2):
-        square(pen,"white")
-        pen.forward(50)
-    pen.backward(50)
-
-    pen.setheading(0)
     for i in range(4):
         square(pen,"white")
-        pen.forward(50)
-    pen.backward(50)
-
-    pen.setheading(270)
-    for i in range(5):
-        square(pen, "white")
-        pen.forward(50)
+        pen.forward(25)
+    pen.backward(25)
 
     pen.setheading(0)
-    for i in range(2):
-        square(pen, "white")
-        pen.forward(50)
-    pen.left(90)
-    pen.forward(50)
+    for i in range(8):
+        square(pen,"white")
+        pen.forward(25)
+    pen.backward(25)
 
     pen.setheading(270)
-    for i in range(5):
+    for i in range(10):
+        square(pen, "white")
+        pen.forward(25)
+
+    pen.setheading(0)
+    for i in range(3):
+        square(pen, "white")
+        pen.forward(25)
+    pen.left(90)
+    pen.forward(25)
+
+    pen.setheading(270)
+    for i in range(9):
         square(pen,"white")
-        pen.forward(50)
+        pen.forward(25)
 
 retry = False
 while retry == False:
