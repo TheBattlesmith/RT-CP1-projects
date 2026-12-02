@@ -4,12 +4,21 @@ import turtle as t
 import random
 
 # getting the rows and columns numbers
+s=t.Screen()
+
+p = t.Turtle()
+p.hideturtle()
+p.pencolor("black")
+p.teleport(-100, 325)
+p.write("You can reload this maze in the terminal.")
+
 
 rows = 20
 columns = 20
 
 pen = t.Turtle()
 pen.shape("square")
+pen.hideturtle()
 pen.pencolor("black")
 pen.speed(0)
 
@@ -45,9 +54,6 @@ def sectors():
                 master[rows_list].append(0)
             else:
                 master[rows_list].append(spot)
-    
-
-    print(master)
 
 
     return master
@@ -125,7 +131,7 @@ def path():
     pen.forward(25)
 
     pen.setheading(270)
-    for i in range(9):
+    for i in range(8):
         square(pen,"white")
         pen.forward(25)
 
@@ -141,6 +147,7 @@ while retry == False:
 
     draw(master)
     path()
+
 
     yep = ["yep", "yes", "y"]
     nope = ["nope", "no", "n"]
