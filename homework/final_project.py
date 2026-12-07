@@ -20,8 +20,7 @@ def chance():
 
 # CHARACTER CREATION
 
-def check_inventory():
-    print(inventory)
+
 
 def skills():
     skill_num = 0
@@ -150,23 +149,85 @@ def gremlin_fight(gremlin):
                 treasure = random.randint(1,5)
                 if treasure == 1 or treasure == 2:
                     inventory["accuracy jewel"] = "A magic stone that increases the combat efficiency of those who possess it."
+                    bonus[2] += 5
                 if treasure == 3 or treasure == 4:
                     inventory["tough stone"] = "A magic stone that increases the combat efficiency of those who posses it."
+                    bonus[0] += 5
                 if treasure == 5:
                     inventory["recollection rock"] = "A magic rock that increases the chance of remembering key information."
+                    bonus[5] += 5
     
+def ghost_fight(ghost):
+    ghost_hp = 160
+    ghost_ac = 40
 
+    m = chance() + bonus[4]
+    p_weapons = weapons()
+
+    while True: 
+        if m <= 50 :
+            # GHOST TURN
+
+            g_attack = chance()
+            if g_attack >= ac:
+                current_hp -= (g_attack - ac)
+                print(f"You are now at -{current_hp}- hit points.")
+
+            if current_hp <= 0:
+                print("\n...The room goes dark as the gremlin's claws rake over your throat... and you die...\n")
+                death = True
+                return death
+
+            # PLAYER'S TURN
+            print("\nYour available actions are --- ", end="")
+            print(*p_weapons)
+            while True:
+                try:
+                    fight = input("\nWhat would you like to do/use? ").strip().lower()
+                    if fight not in p_weapons:
+                        raise TypeError("That wasn't an option.")
+                except:
+                    print("That wasn't an option.")
+                else:
+                    break
+
+            if fight != "run":
+                attack = chance() + bonus[2]
+                if attack >= ghost_ac:
+                    if fight == "fists":
+                        ghost_hp -= attack - ghost_hp
+                    if fight == "sword":
+                        ghost_hp -= attack + 8 - ghost_hp
+                    if fight == "pistol":
+                        ghost_hp -= attack + 15 - ghost_hp
+            else:
+                print("You run out of the room and notice the gremlin seems unable to follow.")
+                room = "main hall"
+
+            if ghost_hp <= 0:
+                ghost = False
+                treasure = random.randint(1,5)
+                if treasure == 1 or treasure == 2:
+                    inventory["monacle of sight"] = "A strange lens that lets you see more while you have it."
+                    bonus[3] += 10
+                if treasure == 3 or treasure == 4:
+                    inventory["Ghost shoe"] = "Your feet become far quieter when you wear these."
+                    bonus[4] += 10
+                if treasure == 5:
+                    inventory["A gentle voice"] = "A small music box that soothes your mind."
+                    bonus[1] += 10
+    
 
 
 # ROOM FUNCTIONS
 
 
 
-def dining_room():
+def dining_room(room, blade):
 
     # stupid list
     
-    interactable = ["sword", "table", "maniquin", "maniquins", "armor", "chairs", "leave"]
+    interactable = ["sword", "table", "maniquin", "maniquins", "armor", "chairs", "leave", "inventory"]
 
 
     # Interact dictionary
@@ -183,7 +244,7 @@ def dining_room():
 
 
     # Interact script
-    while room == "dining room":
+    while room != "main hall":
 
         # HINTS
         find = chance()
@@ -220,17 +281,19 @@ def dining_room():
                 else:
                     break
                 
-                sword[working]
-                if sword["speak"] == "clarent":
-                    print("\nThe sword flies from the maniquin, shifting its form to become a beautiful rapier that fits your grip perfectly. it then shrinks and flies into your inventory.\n")
-                    blade = False
-                    inventory_add("sword")
+            print(sword[working])
+            if sword["speak"] == "clarent":
+                print("\nThe sword flies from the maniquin, shifting its form to become a beautiful rapier that fits your grip perfectly. it then shrinks and flies into your inventory.\n")
+                blade = False
+                inventory_add("sword")
         elif interact == "leave":
             print("\nYou exit the room.")
             room = "main hall"
+        elif interact == "inventory":
+            print(inventory)
         else:
             print("\nYour hand passes through it.\n")
-def lavatory():
+def lavatory(room):
     # stupid list
     interactable = ["wash","leave","inventory"]
 
@@ -261,7 +324,7 @@ def lavatory():
             else:
                 print("\nYou can't heal.\n")
         elif working == "inventory":
-            check_inventory()
+            print(inventory)
         else:
             print("\nYou exit the room.\n")
             room = "main hall"
@@ -301,3 +364,8 @@ while True:
         print("That wasn't an option.")
     else:
         break
+
+if room == "dining room":
+    dining_room(room,blade)
+if room == "lavatory":
+    lavatory(room)
