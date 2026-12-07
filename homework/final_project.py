@@ -97,22 +97,24 @@ def weapons(inventory):
     return available_w
 
 
-def gremlin_fight(gremlin,inventory,current_hp,ac,hp_max):
+def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
     gremlin_hp = 100
     gremlin_ac = 50
-
+    room = "m"
     m = chance() + bonus[4]
     p_weapons = weapons(inventory)
 
-    while True: 
+    while room!= "main hall": 
         if m <= 50 :
             # GREMLIN'S TURN
 
             g_attack = chance()
             if g_attack >= ac:
                 current_hp -= (g_attack - ac)
+                print("\nThe gremlin strikes you\n")
                 print(f"You are now at -{current_hp}- hit points.")
-
+            else:
+                print("The gremlin attacks, but misses.")
             if current_hp <= 0:
                 print("\n...The room goes dark as the gremlin's claws rake over your throat... and you die...\n")
                 death = True
@@ -140,6 +142,9 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,hp_max):
                         gremlin_hp -= attack + 8 - gremlin_hp
                     if fight == "pistol":
                         gremlin_hp -= attack + 15 - gremlin_hp
+                    print(f"You hit the gremlin is now at -{gremlin_hp}- hit points.")
+                else:
+                    print("You missed!")
             else:
                 print("You run out of the room and notice the gremlin seems unable to follow.")
                 room = "main hall"
@@ -157,24 +162,34 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,hp_max):
                     inventory["recollection rock"] = "A magic rock that increases the chance of remembering key information."
                     bonus[5] += 5
                 return gremlin 
-def ghost_fight(ghost):
+
+
+
+
+
+
+
+            
+def ghost_fight(ghost,inventory,current_sanity,ac,sanity_max):
     ghost_hp = 160
     ghost_ac = 40
-
+    room = "m"
     m = chance() + bonus[4]
     p_weapons = weapons()
 
-    while True: 
+    while room != "main hall": 
         if m <= 50 :
             # GHOST TURN
 
             g_attack = chance()
             if g_attack >= ac:
                 current_hp -= (g_attack - ac)
+                print("\nThe ghost screams")
                 print(f"You are now at -{current_hp}- hit points.")
-
+            else:
+                print("The ghost tries to scream but it's out of breath.")
             if current_hp <= 0:
-                print("\n...The room goes dark as the gremlin's claws rake over your throat... and you die...\n")
+                print("\n...The room goes dark as the ghost's scream fills your ears... and you die...\n")
                 death = True
                 return death
 
@@ -299,7 +314,7 @@ def dining_room(room, blade):
             print(inventory)
         else:
             print("\nYour hand passes through it.\n")
-def lavatory(room, gremlin,inventory,current_hp,ac,hp_max):
+def lavatory(room, gremlin,inventory,current_hp,ac,hp_max,bonus):
     # stupid list
     interactable = ["wash","leave","inventory"]
 
@@ -311,7 +326,7 @@ def lavatory(room, gremlin,inventory,current_hp,ac,hp_max):
             print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. From the back corner, atop the cracked vanity, you spot a short, yellow-eyed creature with green skin and pointy ears. A roach in its mouth crunches as its moldy, yellow teeth crush it... You can tell it's a truly evil beast.\n\n")
 
             fight = True
-            return gremlin_fight(gremlin,inventory,current_hp, ac,hp_max )
+            return gremlin_fight(gremlin,inventory,current_hp, ac,hp_max,bonus )
     
         else:
             print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. Other than that though, nothing much to report.\n\n")
@@ -356,24 +371,26 @@ ac = bonus[6]
 hp_max = bonus[0]
 current_hp = hp_max
 sanity_max = bonus[1]
+current_sanity = sanity_max
 
 # Starting Inventory
 inventory ={
     "ID": "Much of your information is scratched out but you can still make out a name… Alex Semloh",
     "Old letter": "It says - Be at the Weston manor tomorrow."
 }
+beans = True
+while beans == True:
+    while True:
+        try:
+            room = input("Where would you like to go? ")
+            if room not in locations:
+                raise TypeError("That wasn't an option.")
+        except:
+            print("That wasn't an option.")
+        else:
+            break
 
-while True:
-    try:
-        room = input("Where would you like to go? ")
-        if room not in locations:
-            raise TypeError("That wasn't an option.")
-    except:
-        print("That wasn't an option.")
-    else:
-        break
-
-if room == "dining room":
-    dining_room(room, blade)
-if room == "lavatory":
-    gremlin1 = lavatory(room,gremlin1,inventory,current_hp,ac,hp_max)
+    if room == "dining room":
+        dining_room(room, blade)
+    if room == "lavatory":
+        gremlin1 = lavatory(room,gremlin1,inventory,current_hp,ac,bonus)
