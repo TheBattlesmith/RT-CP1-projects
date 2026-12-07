@@ -137,11 +137,11 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 attack = chance() + bonus[2]
                 if attack >= gremlin_ac:
                     if fight == "fists":
-                        gremlin_hp -= (attack - gremlin_hp)
+                        gremlin_hp -= (attack - gremlin_ac)
                     if fight == "sword":
-                        gremlin_hp -= (attack + 8 - gremlin_hp)
+                        gremlin_hp -= (attack + 8 - gremlin_ac)
                     if fight == "pistol":
-                        gremlin_hp -= (attack + 15 - gremlin_hp)
+                        gremlin_hp -= (attack + 15 - gremlin_ac)
                     print(f"You hit the gremlin is now at -{gremlin_hp}- hit points.")
                 else:
                     print("You missed!")
