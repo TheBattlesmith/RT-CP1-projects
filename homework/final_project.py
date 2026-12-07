@@ -89,20 +89,20 @@ def bonuses_stats():
 
 # COMBAT FUNCTIONS
 
-def weapons():
+def weapons(inventory):
     available_w = ["run", "fists" ]
-    for i,g in inventory:
-        if g == "weapon":
+    for i in inventory:
+        if inventory[i] == "weapon":
             available_w.append(i)
     return available_w
 
 
-def gremlin_fight(gremlin):
+def gremlin_fight(gremlin,inventory,current_hp,ac,hp_max):
     gremlin_hp = 100
     gremlin_ac = 50
 
     m = chance() + bonus[4]
-    p_weapons = weapons()
+    p_weapons = weapons(inventory)
 
     while True: 
         if m <= 50 :
@@ -156,7 +156,7 @@ def gremlin_fight(gremlin):
                 if treasure == 5:
                     inventory["recollection rock"] = "A magic rock that increases the chance of remembering key information."
                     bonus[5] += 5
-    
+                return gremlin 
 def ghost_fight(ghost):
     ghost_hp = 160
     ghost_ac = 40
@@ -232,10 +232,10 @@ def dining_room(room, blade):
 
     # Interact dictionary
     sword ={
-        "take": "You pull, but it doesn't move.",
-        "speak": input("what would you like to say? ").lower().strip(),
-        "inspect": "It is thoroughly unremarkable",
-        "Leave": "You leave the sword"
+        "take": "\nYou pull, but it doesn't move.",
+        "speak": "\nwhat would you like to say? ",
+        "inspect": "\nIt is thoroughly unremarkable",
+        "Leave": "\nYou leave the sword"
     }
 
 
@@ -281,11 +281,17 @@ def dining_room(room, blade):
                 else:
                     break
                 
-            print(sword[working])
-            if sword["speak"] == "clarent":
-                print("\nThe sword flies from the maniquin, shifting its form to become a beautiful rapier that fits your grip perfectly. it then shrinks and flies into your inventory.\n")
-                blade = False
-                inventory_add("sword")
+            if working != "speak":
+                print(sword[working])
+            if working == "speak":
+                which = input("\nwhat would you like to say? ").lower().strip()
+
+                if which == "clarent":
+                    print("\nThe sword flies from the maniquin, shifting its form to become a beautiful rapier that fits your grip perfectly. it then shrinks and flies into your inventory.\n")
+                    blade = False
+                    inventory_add("sword")
+                else:
+                    print("\nNothing happens.")
         elif interact == "leave":
             print("\nYou exit the room.")
             room = "main hall"
@@ -293,7 +299,7 @@ def dining_room(room, blade):
             print(inventory)
         else:
             print("\nYour hand passes through it.\n")
-def lavatory(room):
+def lavatory(room, gremlin,inventory,current_hp,ac,hp_max):
     # stupid list
     interactable = ["wash","leave","inventory"]
 
@@ -301,11 +307,12 @@ def lavatory(room):
 
     # Room description
     while room == "lavatory":
-        if gremlin1:
+        if gremlin:
             print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. From the back corner, atop the cracked vanity, you spot a short, yellow-eyed creature with green skin and pointy ears. A roach in its mouth crunches as its moldy, yellow teeth crush it... You can tell it's a truly evil beast.\n\n")
 
             fight = True
-            gremlin_fight(gremlin1)
+            return gremlin_fight(gremlin,inventory,current_hp, ac,hp_max )
+    
         else:
             print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. Other than that though, nothing much to report.\n\n")
         while True:
@@ -328,6 +335,7 @@ def lavatory(room):
         else:
             print("\nYou exit the room.\n")
             room = "main hall"
+        return False
 
 
 
@@ -366,6 +374,6 @@ while True:
         break
 
 if room == "dining room":
-    dining_room(room,blade)
+    dining_room(room, blade)
 if room == "lavatory":
-    lavatory(room)
+    gremlin1 = lavatory(room,gremlin1,inventory,current_hp,ac,hp_max)
