@@ -137,11 +137,11 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 attack = chance() + bonus[2]
                 if attack >= gremlin_ac:
                     if fight == "fists":
-                        gremlin_hp -= attack - gremlin_hp
+                        gremlin_hp -= (attack - gremlin_hp)
                     if fight == "sword":
-                        gremlin_hp -= attack + 8 - gremlin_hp
+                        gremlin_hp -= (attack + 8 - gremlin_hp)
                     if fight == "pistol":
-                        gremlin_hp -= attack + 15 - gremlin_hp
+                        gremlin_hp -= (attack + 15 - gremlin_hp)
                     print(f"You hit the gremlin is now at -{gremlin_hp}- hit points.")
                 else:
                     print("You missed!")
@@ -164,7 +164,66 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 return gremlin 
 
 
+            
+        if m >= 50 :
 
+
+            # PLAYER'S TURN
+            print("\nYour available actions are --- ", end="")
+            print(*p_weapons)
+            while True:
+                try:
+                    fight = input("\nWhat would you like to do/use? ").strip().lower()
+                    if fight not in p_weapons:
+                        raise TypeError("That wasn't an option.")
+                except:
+                    print("That wasn't an option.")
+                else:
+                    break
+
+            if fight != "run":
+                attack = chance() + bonus[2]
+                if attack >= gremlin_ac:
+                    if fight == "fists":
+                        gremlin_hp -= (attack - gremlin_hp)
+                    if fight == "sword":
+                        gremlin_hp -= (attack + 8 - gremlin_hp)
+                    if fight == "pistol":
+                        gremlin_hp -= (attack + 15 - gremlin_hp)
+                    print(f"You hit the gremlin is now at -{gremlin_hp}- hit points.")
+                else:
+                    print("You missed!")
+            else:
+                print("You run out of the room and notice the gremlin seems unable to follow.")
+                room = "main hall"
+
+            if gremlin_hp <= 0:
+                gremlin = False
+                treasure = random.randint(1,5)
+                if treasure == 1 or treasure == 2:
+                    inventory["accuracy jewel"] = "A magic stone that increases the combat efficiency of those who possess it."
+                    bonus[2] += 5
+                if treasure == 3 or treasure == 4:
+                    inventory["tough stone"] = "A magic stone that increases the combat efficiency of those who posses it."
+                    bonus[0] += 5
+                if treasure == 5:
+                    inventory["recollection rock"] = "A magic rock that increases the chance of remembering key information."
+                    bonus[5] += 5
+                return gremlin 
+
+            # GREMLIN'S TURN
+
+            g_attack = chance()
+            if g_attack >= ac:
+                current_hp -= (g_attack - ac)
+                print("\nThe gremlin strikes you\n")
+                print(f"You are now at -{current_hp}- hit points.")
+            else:
+                print("The gremlin attacks, but misses.")
+            if current_hp <= 0:
+                print("\n...The room goes dark as the gremlin's claws rake over your throat... and you die...\n")
+                death = True
+                return death
 
 
 
@@ -314,7 +373,10 @@ def dining_room(room, blade):
             print(inventory)
         else:
             print("\nYour hand passes through it.\n")
-def lavatory(room, gremlin,inventory,current_hp,ac,hp_max,bonus):
+
+
+
+def lavatory(room, gremlin,inventory,current_hp,ac,bonus):
     # stupid list
     interactable = ["wash","leave","inventory"]
 
@@ -325,8 +387,8 @@ def lavatory(room, gremlin,inventory,current_hp,ac,hp_max,bonus):
         if gremlin:
             print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. From the back corner, atop the cracked vanity, you spot a short, yellow-eyed creature with green skin and pointy ears. A roach in its mouth crunches as its moldy, yellow teeth crush it... You can tell it's a truly evil beast.\n\n")
 
-            fight = True
-            return gremlin_fight(gremlin,inventory,current_hp, ac,hp_max,bonus )
+            
+            return gremlin_fight(gremlin,inventory,current_hp, ac,bonus )
     
         else:
             print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. Other than that though, nothing much to report.\n\n")
