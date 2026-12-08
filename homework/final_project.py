@@ -2,12 +2,9 @@
 
 import random
 
-# Esuring that items don't respawn by putting them outside the loop
-blade = True
-gremlin1 = True
 
 # overall stupid proofing lists
-locations = ["dining room","lavatory", "gallery", "bedroom", "office", "main hall","glyph room", "kitchen", "library"]
+locations = ["dining room","lavatory", "gallery", "bedroom", "office", "main hall","glyph room", "kitchen", "library", "no", "nah", "nope", "inventory"]
 
 
 # Percent function
@@ -142,7 +139,7 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                         gremlin_hp -= (attack + 8 - gremlin_ac)
                     if fight == "pistol":
                         gremlin_hp -= (attack + 15 - gremlin_ac)
-                    print(f"You hit the gremlin is now at -{gremlin_hp}- hit points.")
+                    print(f"You hit! the gremlin is now at -{gremlin_hp}- hit points.")
                 else:
                     print("You missed!")
             else:
@@ -150,17 +147,10 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 room = "main hall"
 
             if gremlin_hp <= 0:
+                print("\nThe evil creature crumples to the ground, dead!")
+                print("A stone appears in your pocket.")
+                inventory["gremlin stone"] = "An odd trinket... it seems completely ordinary."
                 gremlin = False
-                treasure = random.randint(1,5)
-                if treasure == 1 or treasure == 2:
-                    inventory["accuracy jewel"] = "A magic stone that increases the combat efficiency of those who possess it."
-                    bonus[2] += 5
-                if treasure == 3 or treasure == 4:
-                    inventory["tough stone"] = "A magic stone that increases the combat efficiency of those who posses it."
-                    bonus[0] += 5
-                if treasure == 5:
-                    inventory["recollection rock"] = "A magic rock that increases the chance of remembering key information."
-                    bonus[5] += 5
                 return gremlin 
 
 
@@ -199,16 +189,7 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
 
             if gremlin_hp <= 0:
                 gremlin = False
-                treasure = random.randint(1,5)
-                if treasure == 1 or treasure == 2:
-                    inventory["accuracy jewel"] = "A magic stone that increases the combat efficiency of those who possess it."
-                    bonus[2] += 5
-                if treasure == 3 or treasure == 4:
-                    inventory["tough stone"] = "A magic stone that increases the combat efficiency of those who posses it."
-                    bonus[0] += 5
-                if treasure == 5:
-                    inventory["recollection rock"] = "A magic rock that increases the chance of remembering key information."
-                    bonus[5] += 5
+
                 return gremlin 
 
             # GREMLIN'S TURN
@@ -228,68 +209,6 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
 
 
 
-            
-def ghost_fight(ghost,inventory,current_sanity,ac,sanity_max):
-    ghost_hp = 160
-    ghost_ac = 40
-    room = "m"
-    m = chance() + bonus[4]
-    p_weapons = weapons()
-
-    while room != "main hall": 
-        if m <= 50 :
-            # GHOST TURN
-
-            g_attack = chance()
-            if g_attack >= ac:
-                current_hp -= (g_attack - ac)
-                print("\nThe ghost screams")
-                print(f"You are now at -{current_hp}- hit points.")
-            else:
-                print("The ghost tries to scream but it's out of breath.")
-            if current_hp <= 0:
-                print("\n...The room goes dark as the ghost's scream fills your ears... and you die...\n")
-                death = True
-                return death
-
-            # PLAYER'S TURN
-            print("\nYour available actions are --- ", end="")
-            print(*p_weapons)
-            while True:
-                try:
-                    fight = input("\nWhat would you like to do/use? ").strip().lower()
-                    if fight not in p_weapons:
-                        raise TypeError("That wasn't an option.")
-                except:
-                    print("That wasn't an option.")
-                else:
-                    break
-
-            if fight != "run":
-                attack = chance() + bonus[2]
-                if attack >= ghost_ac:
-                    if fight == "fists":
-                        ghost_hp -= attack - ghost_hp
-                    if fight == "sword":
-                        ghost_hp -= attack + 8 - ghost_hp
-                    if fight == "pistol":
-                        ghost_hp -= attack + 15 - ghost_hp
-            else:
-                print("You run out of the room and notice the gremlin seems unable to follow.")
-                room = "main hall"
-
-            if ghost_hp <= 0:
-                ghost = False
-                treasure = random.randint(1,5)
-                if treasure == 1 or treasure == 2:
-                    inventory["monacle of sight"] = "A strange lens that lets you see more while you have it."
-                    bonus[3] += 10
-                if treasure == 3 or treasure == 4:
-                    inventory["Ghost shoe"] = "Your feet become far quieter when you wear these."
-                    bonus[4] += 10
-                if treasure == 5:
-                    inventory["A gentle voice"] = "A small music box that soothes your mind."
-                    bonus[1] += 10
     
 
 
@@ -374,8 +293,6 @@ def dining_room(room, blade):
         else:
             print("\nYour hand passes through it.\n")
 
-
-
 def lavatory(room, gremlin,inventory,current_hp,ac,bonus):
     # stupid list
     interactable = ["wash","leave","inventory"]
@@ -401,9 +318,65 @@ def lavatory(room, gremlin,inventory,current_hp,ac,bonus):
                 print("you can't do that.")
             else:
                 break
-        if working == "wash up":
+        if working == "wash up" or working == "wash":
             if current_hp < hp_max:
                 current_hp += random.randint(1,10)
+                print(f"\n{current_hp} is your current hit points.\n")
+            else:
+                print("\nYou can't heal.\n")
+        elif working == "inventory":
+            print(inventory)
+        else:
+            print("\nYou exit the room.\n")
+            room = "main hall"
+        return False
+
+def gallery(inventory):
+    actions = ["leave", "check inventory", "inventory"]
+    while True:
+        print("\nyou enter the room, a musty stench wafts through the air. Paintings line the walls, each one with claw marks down the middle… except one… yes, a single piece hangs on the far wall, the Mona Lisa. Aside from that though, nothing to report.\n")
+        while True:
+            try:
+                action = input("What would you like to do, leave or check inventory").lower().strip()
+                if action not in actions:
+                    raise TypeError("That wasn't an option.")
+            except:
+                print("That wasn't an option.")
+            else:
+                break
+            
+        if action == "leave":
+            print("you exit the room.")
+            return 
+        else:
+            for key, value in inventory.items():
+                print(f"\n{key}: {value}")
+
+def bedroom(room, gremlin,inventory,current_hp,ac,bonus):
+    # stupid list
+    interactable = ["sleep", "leave"]
+    # Room description
+    while room == "bedroom":
+        if gremlin:
+            print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. From the back corner, atop the cracked vanity, you spot a short, yellow-eyed creature with green skin and pointy ears. A roach in its mouth crunches as its moldy, yellow teeth crush it... You can tell it's a truly evil beast.\n\n")
+
+            
+            return gremlin_fight(gremlin,inventory,current_hp, ac,bonus )
+    
+        else:
+            print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. Other than that though, nothing much to report.\n\n")
+        while True:
+            try:
+                working = input("\nWould you like to (sleep or leave) ").lower().strip()
+                if working not in interactable:
+                    raise TypeError("You can't do that.")
+            except:
+                print("you can't do that.")
+            else:
+                break
+        if working == "sleep" or working == "bed":
+            if current_hp < hp_max:
+                current_hp += random.randint(10,20)
                 print(f"\n{current_hp} is your current hit points.\n")
             else:
                 print("\nYou can't heal.\n")
@@ -417,16 +390,15 @@ def lavatory(room, gremlin,inventory,current_hp,ac,bonus):
 
 
 
-
-
-
-
 # GAME PLAY
 
 
 
 
 # Stats
+# Esuring that items respawn by putting them outside the main loop and in the total loop
+blade = True
+gremlin1 = True
 death = False
 bonus = bonuses_stats()
 ac = bonus[6]
@@ -440,19 +412,31 @@ inventory ={
     "ID": "Much of your information is scratched out but you can still make out a name… Alex Semloh",
     "Old letter": "It says - Be at the Weston manor tomorrow."
 }
+
+print("You wake up, eyes fluttering open to see only a long hallway with velvet carpeting... you can't seem to remember even your own name... several doors line the hall, but one in particular catches your attention. \n\n A strange final door covered in glyphs hums quietly at the end of the hall.")
+
 beans = True
 while beans == True:
+    print("\nYou can go into a room: kitchen, library, lavatory, dining room, gallery, glyph room, office, bedroom, main hall, or inventory\n")
     while True:
         try:
-            room = input("Where would you like to go? ")
+            room = input("Go into a room now. ").lower().strip()
             if room not in locations:
                 raise TypeError("That wasn't an option.")
         except:
             print("That wasn't an option.")
         else:
             break
-
+    if room == "inventory":
+        for key, value in inventory.items():
+                print(f"\n{key}: {value}")
+    if room == "main hall":
+        print("\nYou are already here but I suppose I can describe it again... You see only a long hallway with velvet carpeting, several doors line the hall, but one in particular catches your attention. A strange final door covered in glyphs hums quietly at the end of the hall.\n")
     if room == "dining room":
         dining_room(room, blade)
     if room == "lavatory":
         gremlin1 = lavatory(room,gremlin1,inventory,current_hp,ac,bonus)
+    if room == "gallery":
+        gallery(inventory)
+    if room == "bedroom":
+        gremlin2 = bedroom(room, gremlin2,inventory,current_hp,ac,bonus)
