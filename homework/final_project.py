@@ -399,6 +399,7 @@ def bedroom(room, gremlin,inventory,current_hp,ac,bonus):
 # Esuring that items respawn by putting them outside the main loop and in the total loop
 blade = True
 gremlin1 = True
+gremlin2 = True
 death = False
 bonus = bonuses_stats()
 ac = bonus[6]
