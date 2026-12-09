@@ -156,8 +156,7 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                     inventory["gremlin stone #2"] = "An odd trinket... it seems completely ordinary."
                 if "gremlin stone #3" not in inventory:
                     inventory["gremlin stone #3"] = "An odd trinket... it seems completely ordinary."
-                gremlin = False
-                return gremlin, current_hp
+                return False, current_hp
 
 
             
@@ -203,9 +202,7 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                     inventory["gremlin stone #2"] = "An odd trinket... it seems completely ordinary."
                 if "gremlin stone #3" not in inventory:
                     inventory["gremlin stone #3"] = "An odd trinket... it seems completely ordinary."
-                gremlin = False
-
-                return gremlin, current_hp
+                return False, current_hp
 
             # GREMLIN'S TURN
 
@@ -439,7 +436,7 @@ def kitchen(room, gremlin,inventory,current_hp,ac,bonus, gun):
             room = "main hall"
         else:
             print("Your hand passes through it.")
-        return False
+        return False, current_hp
 
 
 # GAME PLAY
@@ -484,10 +481,10 @@ while beans == True:
             break
 
     if room == "inventory":
+        print(current_hp)
         for key, value in inventory.items():
                 print("\n\n")
                 print(f"\n{key}: {value}")
-                print(current_hp)
                 print("\n\n")
 
     if room == "main hall":
@@ -504,9 +501,13 @@ while beans == True:
         gallery(inventory)
     if room == "bedroom":
         bed = bedroom(room, gremlin2,inventory,current_hp,ac,bonus)
-        gremlin1 = bed[0]
+        gremlin2 = bed[0]
         current_hp = bed[1]
         if current_hp <= 0:
             beans = False
     if room == "kitchen":
         gremlin3 = kitchen(room, gremlin3,inventory,current_hp,ac,bonus, gun)
+        gremlin3 = bed[0]
+        current_hp = bed[1]
+        if current_hp <= 0:
+            beans = False
