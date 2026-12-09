@@ -145,11 +145,17 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
             else:
                 print("You run out of the room and notice the gremlin seems unable to follow.")
                 room = "main hall"
+                return
 
             if gremlin_hp <= 0:
                 print("\nThe evil creature crumples to the ground, dead!")
                 print("A stone appears in your pocket.")
-                inventory["gremlin stone"] = "An odd trinket... it seems completely ordinary."
+                if "gremlin stone #1" not in inventory:
+                    inventory["gremlin stone #1"] = "An odd trinket... it seems completely ordinary."
+                if "gremlin stone #2" not in inventory:
+                    inventory["gremlin stone #2"] = "An odd trinket... it seems completely ordinary."
+                if "gremlin stone #3" not in inventory:
+                    inventory["gremlin stone #3"] = "An odd trinket... it seems completely ordinary."
                 gremlin = False
                 return gremlin 
 
@@ -175,18 +181,18 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 attack = chance() + bonus[2]
                 if attack >= gremlin_ac:
                     if fight == "fists":
-                        gremlin_hp -= (attack - gremlin_hp)
+                        gremlin_hp -= (attack - gremlin_ac)
                     if fight == "sword":
-                        gremlin_hp -= (attack + 8 - gremlin_hp)
+                        gremlin_hp -= (attack + 8 - gremlin_ac)
                     if fight == "pistol":
-                        gremlin_hp -= (attack + 15 - gremlin_hp)
+                        gremlin_hp -= (attack + 15 - gremlin_ac)
                     print(f"You hit the gremlin is now at -{gremlin_hp}- hit points.")
                 else:
                     print("You missed!")
             else:
                 print("You run out of the room and notice the gremlin seems unable to follow.")
                 room = "main hall"
-
+                return
             if gremlin_hp <= 0:
                 gremlin = False
 
@@ -353,18 +359,19 @@ def gallery(inventory):
                 print(f"\n{key}: {value}")
 
 def bedroom(room, gremlin,inventory,current_hp,ac,bonus):
+
     # stupid list
     interactable = ["sleep", "leave"]
     # Room description
     while room == "bedroom":
         if gremlin:
-            print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. From the back corner, atop the cracked vanity, you spot a short, yellow-eyed creature with green skin and pointy ears. A roach in its mouth crunches as its moldy, yellow teeth crush it... You can tell it's a truly evil beast.\n\n")
+            print("\n\nThe room comfortable, warm, and decently lit. In fact, the only blemish to see is a short, yellow-eyed creature with green skin and pointy ears... You can tell it's a truly evil beast.\n\n")
 
             
             return gremlin_fight(gremlin,inventory,current_hp, ac,bonus )
     
         else:
-            print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. Other than that though, nothing much to report.\n\n")
+            print("\n\nThe room comfortable, warm, and decently lit. Other than that though, nothing much to report.\n\n")
         while True:
             try:
                 working = input("\nWould you like to (sleep or leave) ").lower().strip()
@@ -387,7 +394,43 @@ def bedroom(room, gremlin,inventory,current_hp,ac,bonus):
             room = "main hall"
         return False
 
+def kitchen(room, gremlin,inventory,current_hp,ac,bonus, gun):
 
+    # stupid list
+    interactable = ["pistol", "gun", "leave", "inventory"]
+    # Room description
+    while room == "kitchen":
+        if gremlin:
+            print("\n\nThe overhead lights flicker as you enter the room, cracked tiles cover the red stained white walls. A short, yellow-eyed creature with green skin and pointy ears sits on the countertop, gnawing on what appears to be a human skull... You can tell it's a truly evil beast.\n\n")
+
+            
+            return gremlin_fight(gremlin,inventory,current_hp, ac,bonus )
+    
+        else:
+            print("\n\nThe overhead lights flicker as you enter the room, cracked tiles cover the red stained white walls. A shining pistol rests upon the countertop.\n\n")
+        while True:
+            try:
+                working = input("\nwhat would you like to interact with? ").lower().strip()
+                if working not in interactable:
+                    raise TypeError("You can't do that.")
+            except:
+                print("you can't do that.")
+            else:
+                break
+        if working == "gun" or working == "pistol" and gun:
+            print("\nThe pistol fits your grip perfectly. it then shrinks and flies into your inventory.\n")
+            gun = False
+            inventory_add("pistol")
+
+
+        elif working == "inventory":
+            print(inventory)
+        elif working == "leave":
+            print("\nYou exit the room.\n")
+            room = "main hall"
+        else:
+            print("Your hand passes through it.")
+        return False
 
 
 # GAME PLAY
@@ -398,8 +441,10 @@ def bedroom(room, gremlin,inventory,current_hp,ac,bonus):
 # Stats
 # Esuring that items respawn by putting them outside the main loop and in the total loop
 blade = True
+gun = True
 gremlin1 = True
 gremlin2 = True
+gremlin3 = True
 death = False
 bonus = bonuses_stats()
 ac = bonus[6]
@@ -441,3 +486,5 @@ while beans == True:
         gallery(inventory)
     if room == "bedroom":
         gremlin2 = bedroom(room, gremlin2,inventory,current_hp,ac,bonus)
+    if room == "kitchen":
+        gremlin3 = kitchen(room, gremlin3,inventory,current_hp,ac,bonus, gun)
