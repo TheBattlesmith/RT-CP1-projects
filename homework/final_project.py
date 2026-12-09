@@ -114,8 +114,8 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 print("The gremlin attacks, but misses.")
             if current_hp <= 0:
                 print("\n...The room goes dark as the gremlin's claws rake over your throat... and you die...\n")
-                death = True
-                return death
+                death = "dead"
+                return True, current_hp
 
             # PLAYER'S TURN
             print("\nYour available actions are --- ", end="")
@@ -145,10 +145,10 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
             else:
                 print("You run out of the room and notice the gremlin seems unable to follow.")
                 room = "main hall"
-                return
+                return True, current_hp
 
             if gremlin_hp <= 0:
-                print("\nThe evil creature crumples to the ground, dead!")
+                print("\nThe evil creature crumples to the ground, dead! Your body tingles as you are forcefully ejected from the room.")
                 print("A stone appears in your pocket.")
                 if "gremlin stone #1" not in inventory:
                     inventory["gremlin stone #1"] = "An odd trinket... it seems completely ordinary."
@@ -157,7 +157,7 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 if "gremlin stone #3" not in inventory:
                     inventory["gremlin stone #3"] = "An odd trinket... it seems completely ordinary."
                 gremlin = False
-                return gremlin 
+                return gremlin, current_hp
 
 
             
@@ -192,11 +192,20 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
             else:
                 print("You run out of the room and notice the gremlin seems unable to follow.")
                 room = "main hall"
-                return
+                return True, current_hp
+            
             if gremlin_hp <= 0:
+                print("\nThe evil creature crumples to the ground, dead! Your body tingles as you are forcefully ejected from the room.")
+                print("A stone appears in your pocket.")
+                if "gremlin stone #1" not in inventory:
+                    inventory["gremlin stone #1"] = "An odd trinket... it seems completely ordinary."
+                if "gremlin stone #2" not in inventory:
+                    inventory["gremlin stone #2"] = "An odd trinket... it seems completely ordinary."
+                if "gremlin stone #3" not in inventory:
+                    inventory["gremlin stone #3"] = "An odd trinket... it seems completely ordinary."
                 gremlin = False
 
-                return gremlin 
+                return gremlin, current_hp
 
             # GREMLIN'S TURN
 
@@ -209,8 +218,8 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 print("The gremlin attacks, but misses.")
             if current_hp <= 0:
                 print("\n...The room goes dark as the gremlin's claws rake over your throat... and you die...\n")
-                death = True
-                return death
+                death = "dead"
+                return True, current_hp
 
 
 
@@ -335,7 +344,7 @@ def lavatory(room, gremlin,inventory,current_hp,ac,bonus):
         else:
             print("\nYou exit the room.\n")
             room = "main hall"
-        return False
+        return False, current_hp
 
 def gallery(inventory):
     actions = ["leave", "check inventory", "inventory"]
@@ -392,7 +401,7 @@ def bedroom(room, gremlin,inventory,current_hp,ac,bonus):
         else:
             print("\nYou exit the room.\n")
             room = "main hall"
-        return False
+        return False, current_hp
 
 def kitchen(room, gremlin,inventory,current_hp,ac,bonus, gun):
 
@@ -473,18 +482,31 @@ while beans == True:
             print("That wasn't an option.")
         else:
             break
+
     if room == "inventory":
         for key, value in inventory.items():
+                print("\n\n")
                 print(f"\n{key}: {value}")
+                print(current_hp)
+                print("\n\n")
+
     if room == "main hall":
         print("\nYou are already here but I suppose I can describe it again... You see only a long hallway with velvet carpeting, several doors line the hall, but one in particular catches your attention. A strange final door covered in glyphs hums quietly at the end of the hall.\n")
     if room == "dining room":
         dining_room(room, blade)
     if room == "lavatory":
-        gremlin1 = lavatory(room,gremlin1,inventory,current_hp,ac,bonus)
+        lav = lavatory(room,gremlin1,inventory,current_hp,ac,bonus)
+        gremlin1 = lav[0]
+        current_hp = lav[1]
+        if current_hp <= 0:
+            beans = False
     if room == "gallery":
         gallery(inventory)
     if room == "bedroom":
-        gremlin2 = bedroom(room, gremlin2,inventory,current_hp,ac,bonus)
+        bed = bedroom(room, gremlin2,inventory,current_hp,ac,bonus)
+        gremlin1 = bed[0]
+        current_hp = bed[1]
+        if current_hp <= 0:
+            beans = False
     if room == "kitchen":
         gremlin3 = kitchen(room, gremlin3,inventory,current_hp,ac,bonus, gun)
