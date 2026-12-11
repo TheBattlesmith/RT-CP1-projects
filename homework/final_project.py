@@ -593,9 +593,9 @@ while game:
             if current_hp <= 0:
                 beans = False
         if room == "kitchen":
-            gremlin3 = kitchen(room, gremlin3,inventory,current_hp,ac,bonus, gun)
-            gremlin3 = bed[0]
-            current_hp = bed[1]
+            kit = kitchen(room, gremlin3,inventory,current_hp,ac,bonus, gun)
+            gremlin3 = kit[0]
+            current_hp = kit[1]
             if current_hp <= 0:
                 beans = False
         if room == "office":
