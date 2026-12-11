@@ -1,6 +1,6 @@
 # Roman Torres, period 1, Final Project
 
-import random
+import random, time
 
 
 # overall stupid proofing lists
@@ -99,7 +99,7 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
     room = "m"
     m = chance() + bonus[4]
     p_weapons = weapons(inventory)
-
+    time.sleep(3)
     while room!= "main hall": 
         if m <= 50 :
             # GREMLIN'S TURN
@@ -242,6 +242,7 @@ def dining_room(room, blade):
 
     # Room description
     print("\n\nThe room is dark and twelve mannequins wearing medieval armor sit about a large, round, central table. A thirteenth mannequin in a crown lies in the center of the table in a pool of blood, a sword stuck in its back.\n\n")
+    time.sleep(3) # time.sleep() makes the program pause a set amount of seconds, so 1 is one second, 60 is one minute
 
 
     # Interact script
@@ -256,10 +257,10 @@ def dining_room(room, blade):
         hint+=bonus[5]
         if hint >= 70:
             print("\nYou remember that king Arthur had two swords.\n")
-        if hint >= 100:
+        if hint >= 95:
             print("\nFrom the deep recesses of your mind you remember all but the first letter of Arthur’s second blade… _larent.\n")
 
-
+        time.sleep(3)
         
         while True:
             try:
@@ -311,7 +312,7 @@ def lavatory(room, gremlin,inventory,current_hp,ac,bonus):
     while room == "lavatory":
         if gremlin:
             print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. From the back corner, atop the cracked vanity, you spot a short, yellow-eyed creature with green skin and pointy ears. A roach in its mouth crunches as its moldy, yellow teeth crush it... You can tell it's a truly evil beast.\n\n")
-
+            time.sleep(3)
             
             return gremlin_fight(gremlin,inventory,current_hp, ac,bonus )
     
@@ -343,6 +344,7 @@ def gallery(inventory):
     actions = ["leave", "check inventory", "inventory"]
     while True:
         print("\nyou enter the room, a musty stench wafts through the air. Paintings line the walls, each one with claw marks down the middle… except one… yes, a single piece hangs on the far wall, the Mona Lisa. Aside from that though, nothing to report.\n")
+        time.sleep(3)
         while True:
             try:
                 action = input("What would you like to do, leave or check inventory").lower().strip()
@@ -365,10 +367,11 @@ def bedroom(room, gremlin,inventory,current_hp,ac,bonus):
     # stupid list
     interactable = ["sleep", "leave"]
     # Room description
+    time.sleep(3)
     while room == "bedroom":
         if gremlin:
             print("\n\nThe room comfortable, warm, and decently lit. In fact, the only blemish to see is a short, yellow-eyed creature with green skin and pointy ears... You can tell it's a truly evil beast.\n\n")
-
+            time.sleep(3)
             
             return gremlin_fight(gremlin,inventory,current_hp, ac,bonus )
     
@@ -406,7 +409,7 @@ def kitchen(room, gremlin,inventory,current_hp,ac,bonus, gun):
         if gremlin:
             print("\n\nThe overhead lights flicker as you enter the room, cracked tiles cover the red stained white walls. A short, yellow-eyed creature with green skin and pointy ears sits on the countertop, gnawing on what appears to be a human skull... You can tell it's a truly evil beast.\n\n")
 
-            
+            time.sleep(3)
             return gremlin_fight(gremlin,inventory,current_hp, ac,bonus )
     
         else:
@@ -442,7 +445,7 @@ def office(bonus):
         if search >= 80:
             actions = ["read", "note", "leave", "yes"]
             print("You see that worn and shredded papers are scattered everywhere, in fact, the only place that isn’t a mess is a single spot on the desk with a note.")
-
+            time.sleep(3)
             while True:
                 try: 
                     act = input("Would you like to read the paper, or leave? ").lower().strip()
@@ -489,7 +492,7 @@ def library():
         }
 
         print("\nFour in particular catch your eye --- 'Medieval Myths', 'Birds', 'Cooking', and 'How to Make a Spoon'")
-
+        time.sleep(3)
         while True:
             try:
                 interact = input("\nWhat would you like to interact with, or would you like to leave? ").lower().strip()
@@ -534,7 +537,7 @@ while game:
     }
 
     print("You wake up, eyes fluttering open to see only a long hallway with velvet carpeting... you can't seem to remember even your own name... several doors line the hall, but one in particular catches your attention. \n\n A strange final door covered in glyphs hums quietly at the end of the hall.")
-
+    time.sleep(3)
     beans = True
     while beans == True:
         print("\nYou can go into a room: kitchen, library, lavatory, dining room, gallery, glyph room, office, bedroom, main hall, or inventory\n")
@@ -551,7 +554,7 @@ while game:
         # USER ACTIONS
 
         if room == "inventory":
-            print(current_hp)
+            print(f"Your hit points---{current_hp}")
             for key, value in inventory.items():
                     print("\n\n")
                     print(f"\n{key}: {value}")
@@ -631,5 +634,5 @@ while game:
                 print("\nThe hall disolves around you, opening to a night sky and chilled air. You see a haggard woman sitting where the glyph room would have been. She's screaming as her body dissolves into dust. Congradulations... You've done it... You've escaped Weston manor.")
                 game = False
                 beans = False
-        if room == "no" or room == "nah" or room == "nope" and len(inventory) > 2:
+        if room == "no" or room == "nah" or room == "nope" and len(inventory) >= 3:
             print("The objects in your pockets pulse and nothing happens.")
