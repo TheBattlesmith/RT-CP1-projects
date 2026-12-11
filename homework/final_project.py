@@ -5,7 +5,7 @@ import random
 
 # overall stupid proofing lists
 locations = ["dining room","lavatory", "gallery", "bedroom", "office", "main hall","glyph room", "kitchen", "library", "no", "nah", "nope", "inventory"]
-
+yn = ["yes","no","y","n"]
 
 # Percent function
 def chance():
@@ -92,7 +92,6 @@ def weapons(inventory):
         if inventory[i] == "weapon":
             available_w.append(i)
     return available_w
-
 
 def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
     gremlin_hp = 100
@@ -217,9 +216,6 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 print("\n...The room goes dark as the gremlin's claws rake over your throat... and you die...\n")
                 death = "dead"
                 return True, current_hp
-
-
-
 
     
 
@@ -461,7 +457,7 @@ def office(bonus):
                 print("You exit the room.")
                 break
             else:
-                print("The note says in crooked letters — It’s beautiful, no matter what, he keeps giving me precisely what I want. I haven’t felt this powerful in years. ")
+                print("\nThe note says in crooked letters — It’s beautiful, no matter what, he keeps giving me precisely what I want. I haven’t felt this powerful in years. So long as he holds my treasures, he'll nev... - it scrawls out into mere scribbles. \n")
         else:
             print("You see that worn and shredded papers are scattered everywhere. Otherwise, nothing to report.")
             while True:
@@ -517,6 +513,7 @@ game = True
 while game:
     # Stats
     # Esuring that items respawn by putting them outside the main loop and in the total loop
+    anger = 0
     blade = True
     gun = True
     gremlin1 = True
@@ -559,6 +556,21 @@ while game:
                     print("\n\n")
                     print(f"\n{key}: {value}")
                     print("\n\n")
+            while True:
+                try:
+                    drop = input("Would you like to drop something (Y/N). ")
+                    if drop not in yn:
+                        raise TypeError("That wasn't an option.")
+
+                except:
+                    print("You can't do that.")
+                else:
+                    break
+                if drop == "yes" or drop == "y":
+                    print("You find that no matter what, any dropped items simply teleport back to your pocket.")
+                else:
+                    print("okay")
+
         if room == "main hall":
             print("\nYou are already here but I suppose I can describe it again... You see only a long hallway with velvet carpeting, several doors line the hall, but one in particular catches your attention. A strange final door covered in glyphs hums quietly at the end of the hall.\n")
         if room == "dining room":
@@ -607,3 +619,17 @@ while game:
                     print("That wasn't the answer.")
             else:
                 print("It looks like there are slots in the door for certain items, you should collect more things from the house.")
+        if room == "no" or room == "nah" or room == "nope" and len(inventory) == 2:
+            anger+=1
+            if anger == 1:
+                print("\nWhat do you mean? I said go into a room.\n")
+            if anger == 2:
+                print("\n\I don't think you understand. You have to go into a room!\n")
+            if anger == 3:
+                print("No! Please!")
+            if anger == 4:
+                print("\nThe hall disolves around you, opening to a night sky and chilled air. You see a haggard woman sitting where the glyph room would have been. She's screaming as her body dissolves into dust. Congradulations... You've done it... You've escaped Weston manor.")
+                game = False
+                beans = False
+        if room == "no" or room == "nah" or room == "nope" and len(inventory) > 2:
+            print("The objects in your pockets pulse and nothing happens.")
