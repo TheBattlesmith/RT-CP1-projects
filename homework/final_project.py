@@ -639,7 +639,7 @@ while game:
                     else:
                         print("That wasn't the answer.")
                 else:
-                    print("It looks like there are slots in the door for certain items, you should collect more things from the house.")
+                    print("It looks like there are slots in the door for certain items, you should collect more things from the house... maybe some items are hidden in the rooms, you heard scratching from one of them though, maybe there's a guard...")
             if room == "no" and len(inventory) == 2:
                 anger+=1
                 if anger == 1:
