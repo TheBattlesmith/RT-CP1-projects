@@ -153,13 +153,13 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 return True, current_hp
 
             if gremlin_hp <= 0:
-                print("\nThe evil creature crumples to the ground, dead! Your body tingles as you are forcefully ejected from the room.")
+                print("\nThe evil creature crumples to the ground, dead! Your body tingles as you are forcefully ejected from the room... You might want to go back in though.")
                 print("A stone appears in your pocket.")
                 if "gremlin stone #1" not in inventory:
                     inventory["gremlin stone #1"] = "An odd trinket... it seems completely ordinary."
-                if "gremlin stone #2" not in inventory:
+                elif "gremlin stone #2" not in inventory:
                     inventory["gremlin stone #2"] = "An odd trinket... it seems completely ordinary."
-                if "gremlin stone #3" not in inventory:
+                elif "gremlin stone #3" not in inventory:
                     inventory["gremlin stone #3"] = "An odd trinket... it seems completely ordinary."
                 return False, current_hp
 
@@ -199,13 +199,13 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 return True, current_hp
             
             if gremlin_hp <= 0:
-                print("\nThe evil creature crumples to the ground, dead! Your body tingles as you are forcefully ejected from the room.")
+                print("\nThe evil creature crumples to the ground, dead! Your body tingles as you are forcefully ejected from the room... You might want to go back in though")
                 print("A stone appears in your pocket.")
                 if "gremlin stone #1" not in inventory:
                     inventory["gremlin stone #1"] = "An odd trinket... it seems completely ordinary."
-                if "gremlin stone #2" not in inventory:
+                elif "gremlin stone #2" not in inventory:
                     inventory["gremlin stone #2"] = "An odd trinket... it seems completely ordinary."
-                if "gremlin stone #3" not in inventory:
+                elif "gremlin stone #3" not in inventory:
                     inventory["gremlin stone #3"] = "An odd trinket... it seems completely ordinary."
                 return False, current_hp
 
@@ -326,7 +326,7 @@ def lavatory(room, gremlin,inventory,current_hp,ac,bonus):
             print("\n\nThe room is uncomfortably damp, roaches' feet click continuously over the walls. Other than that though, nothing much to report.\n\n")
         while True:
             try:
-                working = input("\nWould you like to (wash up or leave) ").lower().strip()
+                working = input("\nWould you like to (wash or leave) ").lower().strip()
                 if working not in interactable:
                     raise TypeError("You can't do that.")
             except:
@@ -353,7 +353,7 @@ def gallery(inventory):
         time.sleep(3)
         while True:
             try:
-                action = input("What would you like to do, leave or check inventory").lower().strip()
+                action = input("What would you like to do, leave or check inventory: ").lower().strip()
                 if action not in actions:
                     raise TypeError("That wasn't an option.")
             except:
@@ -394,7 +394,7 @@ def bedroom(room, gremlin,inventory,current_hp,ac,bonus,current_sanity,sanity_ma
                 break
         if working == "sleep" or working == "bed":
             if current_sanity < sanity_max:
-                current_sanity += random.randint(10,20)
+                current_sanity += random.randint(1,2)
                 print(f"\n{current_sanity} is your current sanity.\n")
             else:
                 print("\nYou can't heal.\n")
@@ -422,7 +422,7 @@ def kitchen(room, gremlin,inventory,current_hp,ac,bonus, gun):
             print("\n\nThe overhead lights flicker as you enter the room, cracked tiles cover the red stained white walls. A shining pistol rests upon the countertop.\n\n")
         while True:
             try:
-                working = input("\nwhat would you like to interact with or would you like to leave.").lower().strip()
+                working = input("\nwhat would you like to interact with or would you like to leave. ").lower().strip()
                 if working not in interactable:
                     raise TypeError("You can't do that.")
             except:
@@ -447,10 +447,11 @@ def kitchen(room, gremlin,inventory,current_hp,ac,bonus, gun):
 
 def office(bonus):
     print("You enter the room, it's simply a mess of papers")
+    actions = ["search","read", "note", "leave", "yes"]
     while True:
         search = chance() + bonus[3]
         if search >= 80:
-            actions = ["search","read", "note", "leave", "yes"]
+            
             print("You see that worn and shredded papers are scattered everywhere, in fact, the only place that isn’t a mess is a single spot on the desk with a note.")
             time.sleep(3)
             while True:
@@ -467,7 +468,7 @@ def office(bonus):
                 print("You exit the room.")
                 return
             else:
-                print("\nThe note says in crooked letters — It’s beautiful, no matter what, he keeps giving me precisely what I want. I haven’t felt this powerful in years. So long as he holds my treasures, he'll nev... - it scrawls out into mere scribbles. \n")
+                print("\nThe note says in crooked letters — It’s beautiful, no matter what, he continues to obey me, doing precisely what I want. I haven’t felt this powerful in years. So long as he holds my treasures, he'll nev... - it scrawls out into mere scribbles. \n")
         else:
             print("You see that worn and shredded papers are scattered everywhere. Otherwise, nothing to report.")
             while True:
