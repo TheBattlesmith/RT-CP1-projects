@@ -4,7 +4,7 @@ import random, time
 
 
 # overall stupid proofing lists
-locations = ["dining room","lavatory", "gallery", "bedroom", "office", "main hall","glyph room", "kitchen", "library", "no", "nah", "nope", "inventory"]
+locations = ["dining room","lavatory", "gallery", "bedroom", "office", "main hall","glyph room", "kitchen", "library", "no", "inventory"]
 yn = ["yes","no","y","n"]
 
 # Percent function
@@ -338,7 +338,7 @@ def lavatory(room, gremlin,inventory,current_hp,ac,bonus):
         else:
             print("\nYou exit the room.\n")
             room = "main hall"
-        return False, current_hp
+            return False, current_hp
 
 def gallery(inventory):
     actions = ["leave", "check inventory", "inventory"]
@@ -397,7 +397,7 @@ def bedroom(room, gremlin,inventory,current_hp,ac,bonus):
         else:
             print("\nYou exit the room.\n")
             room = "main hall"
-        return False, current_hp
+            return False, current_hp
 
 def kitchen(room, gremlin,inventory,current_hp,ac,bonus, gun):
 
@@ -434,16 +434,17 @@ def kitchen(room, gremlin,inventory,current_hp,ac,bonus, gun):
         elif working == "leave":
             print("\nYou exit the room.\n")
             room = "main hall"
+            return False, current_hp
         else:
             print("Your hand passes through it.")
-        return False, current_hp
+        
 
 def office(bonus):
     print("You enter the room, it's simply a mess of papers")
     while True:
         search = chance() + bonus[3]
         if search >= 80:
-            actions = ["read", "note", "leave", "yes"]
+            actions = ["search","read", "note", "leave", "yes"]
             print("You see that worn and shredded papers are scattered everywhere, in fact, the only place that isn’t a mess is a single spot on the desk with a note.")
             time.sleep(3)
             while True:
@@ -458,14 +459,14 @@ def office(bonus):
 
             if act == "leave":
                 print("You exit the room.")
-                break
+                return
             else:
                 print("\nThe note says in crooked letters — It’s beautiful, no matter what, he keeps giving me precisely what I want. I haven’t felt this powerful in years. So long as he holds my treasures, he'll nev... - it scrawls out into mere scribbles. \n")
         else:
             print("You see that worn and shredded papers are scattered everywhere. Otherwise, nothing to report.")
             while True:
                 try: 
-                    act = input("Would you like to leave? ").lower().strip()
+                    act = input("Would you like to search or leave? ").lower().strip()
                     if act not in actions:
                         raise TypeError("Your can't do that.")
                 except:
@@ -475,7 +476,8 @@ def office(bonus):
                 
             if act == "yes" or act == "leave":
                 print("You exit the room.")
-                break
+                return
+            
 
 def library():
     print("You enter a cozy room full of dusty books")
@@ -506,7 +508,7 @@ def library():
         if interact != "leave":
             print(books[interact])
         if interact == "leave":
-            break
+            return
 
 # GAME PLAY
 
@@ -540,10 +542,14 @@ while game:
     time.sleep(3)
     beans = True
     while beans == True:
+        if sanity <= 0:
+            print("\nYou see the room begin to spin as you're reduced to nothing but a babbling idiot, as you slip into insanity, you hear elderly woman's voice.\n\n-What a shame I had such high hopes for you this time, no matter, just keep going.\n")
+            beans = False
+
         print("\nYou can go into a room: kitchen, library, lavatory, dining room, gallery, glyph room, office, bedroom, main hall, or inventory\n")
         while True:
             try:
-                room = input("Go into a room now. ").lower().strip()
+                room = input("Go into a room... Now. ").lower().strip()
                 if room not in locations:
                     raise TypeError("That wasn't an option.")
             except:
@@ -622,7 +628,7 @@ while game:
                     print("That wasn't the answer.")
             else:
                 print("It looks like there are slots in the door for certain items, you should collect more things from the house.")
-        if room == "no" or room == "nah" or room == "nope" and len(inventory) == 2:
+        if room == "no" and len(inventory) == 2:
             anger+=1
             if anger == 1:
                 print("\nWhat do you mean? I said go into a room.\n")
@@ -634,5 +640,6 @@ while game:
                 print("\nThe hall disolves around you, opening to a night sky and chilled air. You see a haggard woman sitting where the glyph room would have been. She's screaming as her body dissolves into dust. Congradulations... You've done it... You've escaped Weston manor.")
                 game = False
                 beans = False
-        if room == "no" or room == "nah" or room == "nope" and len(inventory) >= 3:
+        if room == "no" and len(inventory) >= 3:
             print("The objects in your pockets pulse and nothing happens.")
+        sanity-=1
