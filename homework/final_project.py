@@ -23,11 +23,15 @@ def skills():
     skill_num = 0
     available = ["toughness", "accuracy", "sanity", "observation", "stealth", "memory"]
     chosen = []
+    print("What skills would you like to have (you get four, but can choose the same skill more than once.)")
+    round =1
     while True:
+        
         skill_num += 1
         while True:
+            
             try:
-                skill = input("What skills would you like to have (you get four, but can choose the same skill more than once)? \n\nToughness, Accuracy, Sanity, Observation, Stealth, Memory. ").lower().strip()
+                skill = input(f"Skill #{round} \n\nToughness, Accuracy, Sanity, Observation, Stealth, Memory. ").lower().strip()
                 if skill not in available:
                     raise TypeError("That wasn't an option")
             except:
@@ -35,6 +39,8 @@ def skills():
             else:
                 break
         chosen.append(skill)
+        round+=1
+
         if skill_num == 4:
             break
     return chosen
@@ -46,9 +52,9 @@ def inventory_add(add):
         inventory["pistol"] = "weapon"
 
 def bonuses_stats():
-    hp = 50
+    hp = 60
     ac = 60
-    sanity = 30
+    sanity = 20
     accuracy = 0
     observation = 0
     stealth = 0
@@ -65,7 +71,7 @@ def bonuses_stats():
     if "sanity" in skill:
         for i in skill:
             if i == "sanity":
-                sanity += 7
+                sanity += 5
     if "observation" in skill:
         for i in skill:
             if i == "observation":
@@ -362,12 +368,12 @@ def gallery(inventory):
             for key, value in inventory.items():
                 print(f"\n{key}: {value}")
 
-def bedroom(room, gremlin,inventory,current_hp,ac,bonus):
+def bedroom(room, gremlin,inventory,current_hp,ac,bonus,current_sanity,sanity_max):
 
     # stupid list
     interactable = ["sleep", "leave"]
     # Room description
-    time.sleep(3)
+    
     while room == "bedroom":
         if gremlin:
             print("\n\nThe room comfortable, warm, and decently lit. In fact, the only blemish to see is a short, yellow-eyed creature with green skin and pointy ears... You can tell it's a truly evil beast.\n\n")
@@ -387,9 +393,9 @@ def bedroom(room, gremlin,inventory,current_hp,ac,bonus):
             else:
                 break
         if working == "sleep" or working == "bed":
-            if current_hp < hp_max:
-                current_hp += random.randint(10,20)
-                print(f"\n{current_hp} is your current hit points.\n")
+            if current_sanity < sanity_max:
+                current_sanity += random.randint(10,20)
+                print(f"\n{current_sanity} is your current sanity.\n")
             else:
                 print("\nYou can't heal.\n")
         elif working == "inventory":
@@ -397,7 +403,7 @@ def bedroom(room, gremlin,inventory,current_hp,ac,bonus):
         else:
             print("\nYou exit the room.\n")
             room = "main hall"
-            return False, current_hp
+            return False, current_hp, current_sanity
 
 def kitchen(room, gremlin,inventory,current_hp,ac,bonus, gun):
 
@@ -416,14 +422,14 @@ def kitchen(room, gremlin,inventory,current_hp,ac,bonus, gun):
             print("\n\nThe overhead lights flicker as you enter the room, cracked tiles cover the red stained white walls. A shining pistol rests upon the countertop.\n\n")
         while True:
             try:
-                working = input("\nwhat would you like to interact with? ").lower().strip()
+                working = input("\nwhat would you like to interact with or would you like to leave.").lower().strip()
                 if working not in interactable:
                     raise TypeError("You can't do that.")
             except:
                 print("you can't do that.")
             else:
                 break
-        if working == "gun" or working == "pistol" and gun:
+        if working == "pistol" and gun:
             print("\nThe pistol fits your grip perfectly. it then shrinks and flies into your inventory.\n")
             gun = False
             inventory_add("pistol")
@@ -542,104 +548,110 @@ while game:
     time.sleep(3)
     beans = True
     while beans == True:
-        if sanity <= 0:
-            print("\nYou see the room begin to spin as you're reduced to nothing but a babbling idiot, as you slip into insanity, you hear elderly woman's voice.\n\n-What a shame I had such high hopes for you this time, no matter, just keep going.\n")
+        if current_sanity <= 0:
+            print("\nYou see the room begin to spin as you're reduced to nothing but a babbling idiot... as you slip into insanity, you hear elderly woman's voice.\n\n-What a shame I had such high hopes for you this time, no matter, just keep going.\n")
             beans = False
-
-        print("\nYou can go into a room: kitchen, library, lavatory, dining room, gallery, glyph room, office, bedroom, main hall, or inventory\n")
-        while True:
-            try:
-                room = input("Go into a room... Now. ").lower().strip()
-                if room not in locations:
-                    raise TypeError("That wasn't an option.")
-            except:
-                print("That wasn't an option.")
-            else:
-                break
-
-        # USER ACTIONS
-
-        if room == "inventory":
-            print(f"Your hit points---{current_hp}")
-            for key, value in inventory.items():
-                    print("\n\n")
-                    print(f"\n{key}: {value}")
-                    print("\n\n")
+        else:
+            print("\nYou can go into a room: kitchen, library, lavatory, dining room, gallery, glyph room, office, bedroom, main hall, or inventory\n")
+            print(f"Your current sanity is, {current_sanity}\n")
             while True:
                 try:
-                    drop = input("Would you like to drop something (Y/N). ")
-                    if drop not in yn:
+                    room = input("Go into a room... Now. ").lower().strip()
+                    if room not in locations:
                         raise TypeError("That wasn't an option.")
-
                 except:
-                    print("You can't do that.")
+                    print("That wasn't an option.")
                 else:
                     break
-                if drop == "yes" or drop == "y":
-                    print("You find that no matter what, any dropped items simply teleport back to your pocket.")
-                else:
-                    print("okay")
 
-        if room == "main hall":
-            print("\nYou are already here but I suppose I can describe it again... You see only a long hallway with velvet carpeting, several doors line the hall, but one in particular catches your attention. A strange final door covered in glyphs hums quietly at the end of the hall.\n")
-        if room == "dining room":
-            dining_room(room, blade)
-        if room == "lavatory":
-            lav = lavatory(room,gremlin1,inventory,current_hp,ac,bonus)
-            gremlin1 = lav[0]
-            current_hp = lav[1]
-            if current_hp <= 0:
-                beans = False
-        if room == "gallery":
-            gallery(inventory)
-        if room == "bedroom":
-            bed = bedroom(room, gremlin2,inventory,current_hp,ac,bonus)
-            gremlin2 = bed[0]
-            current_hp = bed[1]
-            if current_hp <= 0:
-                beans = False
-        if room == "kitchen":
-            kit = kitchen(room, gremlin3,inventory,current_hp,ac,bonus, gun)
-            gremlin3 = kit[0]
-            current_hp = kit[1]
-            if current_hp <= 0:
-                beans = False
-        if room == "office":
-            office(bonus)
-        if room == "library":
-            library()
+            # USER ACTIONS
 
-        
-
-        if room == "glyph room":
-            if len(inventory) == 7:
+            if room == "inventory":
+                print(f"Your hit points---{current_hp}")
+                for key, value in inventory.items():
+                        print("\n\n")
+                        print(f"\n{key}: {value}")
+                        print("\n\n")
                 while True:
                     try:
-                        paint = input("A message appears on the door. 'Say the first word of paint': ").lower().strip()
+                        drop = input("Would you like to drop something (Y/N). ")
+                        if drop not in yn:
+                            raise TypeError("That wasn't an option.")
+
                     except:
-                        print("That wasn't the answer.")
+                        print("You can't do that.")
                     else:
                         break
-                if paint == "mona":
-                    print("\n\nYou walk into an old room, one far older than the house you are in, farther away from you, an ancient woman hunches over a black pot hanging over green flames. She looks up at you with wild eyes, and says -\n\nFinally, you’re here. It took you a little longer this time. No matter\n\n")
-                    print("without warning, the witch extends her gnarled finger and you feel yourself losing consciousness. Before you black out, you hear her mutter, I feel like something’s wrong… \n\nThen there's nothing, but darkness.")
+                    if drop == "yes" or drop == "y":
+                        print("You find that no matter what, any dropped items simply teleport back to your pocket.")
+                    else:
+                        print("okay")
+
+            if room == "main hall":
+                print("\nYou are already here but I suppose I can describe it again... You see only a long hallway with velvet carpeting, several doors line the hall, but one in particular catches your attention. A strange final door covered in glyphs hums quietly at the end of the hall.\n")
+            if room == "dining room":
+                dining_room(room, blade)
+            if room == "lavatory":
+                lav = lavatory(room,gremlin1,inventory,current_hp,ac,bonus)
+                gremlin1 = lav[0]
+                current_hp = lav[1]
+                if current_hp <= 0:
                     beans = False
+            if room == "gallery":
+                gallery(inventory)
+            if room == "bedroom":
+                bed = bedroom(room, gremlin2,inventory,current_hp,ac,bonus,current_sanity, sanity_max)
+                if len(bed) == 2:
+                    gremlin2 = bed[0]
+                    current_hp = bed[1]
+                if len(bed) == 3:
+                    gremlin2 = bed[0]
+                    current_hp = bed[1]
+                    current_sanity = bed[2]
+                if current_hp <= 0:
+                    beans = False
+            if room == "kitchen":
+                kit = kitchen(room, gremlin3,inventory,current_hp,ac,bonus, gun)
+                gremlin3 = kit[0]
+                current_hp = kit[1]
+                if current_hp <= 0:
+                    beans = False
+            if room == "office":
+                office(bonus)
+            if room == "library":
+                library()
+
+            
+
+            if room == "glyph room":
+                if len(inventory) == 7:
+                    while True:
+                        try:
+                            paint = input("A message appears on the door. 'Say the first word of paint': ").lower().strip()
+                        except:
+                            print("That wasn't the answer.")
+                        else:
+                            break
+                    if paint == "mona":
+                        print("\n\nYou walk into an old room, one far older than the house you are in, farther away from you, an ancient woman hunches over a black pot hanging over green flames. She looks up at you with wild eyes, and says -\n\nFinally, you’re here. It took you a little longer this time. No matter\n\n")
+                        print("without warning, the witch extends her gnarled finger and you feel yourself losing consciousness. Before you black out, you hear her mutter, I feel like something’s wrong… \n\nThen there's nothing, but darkness.")
+                        beans = False
+                    else:
+                        print("That wasn't the answer.")
                 else:
-                    print("That wasn't the answer.")
-            else:
-                print("It looks like there are slots in the door for certain items, you should collect more things from the house.")
-        if room == "no" and len(inventory) == 2:
-            anger+=1
-            if anger == 1:
-                print("\nWhat do you mean? I said go into a room.\n")
-            if anger == 2:
-                print("\n\I don't think you understand. You have to go into a room!\n")
-            if anger == 3:
-                print("No! Please!")
-            if anger == 4:
-                print("\nThe hall disolves around you, opening to a night sky and chilled air. You see a haggard woman sitting where the glyph room would have been. She's screaming as her body dissolves into dust. Congradulations... You've done it... You've escaped Weston manor.")
-                game = False
-                beans = False
-        if room == "no" and len(inventory) >= 3:
-            print("The objects in your pockets pulse and nothing happens.")
-        sanity-=1
+                    print("It looks like there are slots in the door for certain items, you should collect more things from the house.")
+            if room == "no" and len(inventory) == 2:
+                anger+=1
+                if anger == 1:
+                    print("\nWhat do you mean? I said go into a room.\n")
+                if anger == 2:
+                    print("\nI don't think you understand. You have to go into a room!\n")
+                if anger == 3:
+                    print("No! Please!")
+                if anger == 4:
+                    print("\nThe hall disolves around you, opening to a night sky and chilled air. You see a haggard woman sitting where the glyph room would have been. She's screaming as her body dissolves into dust. Congradulations... You've done it... You've escaped Weston manor.")
+                    game = False
+                    beans = False
+            if room == "no" and len(inventory) >= 3:
+                print("The objects in your pockets pulse and nothing happens.")
+        current_sanity-=1
