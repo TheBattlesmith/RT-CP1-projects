@@ -118,7 +118,7 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
             else:
                 print("The gremlin attacks, but misses.")
             if current_hp <= 0:
-                print("\n...The room goes dark as the gremlin's claws rake over your throat... and you die...\n")
+                print("\n...The room goes dark as the gremlin's claws rake over your throat a horrid cackle rings in your ear before a voice says, 'shall we play once more'... and you die...\n")
                 death = "dead"
                 return True, current_hp
 
@@ -219,7 +219,7 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
             else:
                 print("The gremlin attacks, but misses.")
             if current_hp <= 0:
-                print("\n...The room goes dark as the gremlin's claws rake over your throat... and you die...\n")
+                print("\n...The room goes dark as the gremlin's claws rake over your throat a horrid cackle rings in your ear before a voice says, 'shall we play once more'... and you die...\n")
                 death = "dead"
                 return True, current_hp
 
