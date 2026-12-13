@@ -433,7 +433,7 @@ def kitchen(room, gremlin,inventory,current_hp,ac,bonus, gun):
             print("\nThe pistol fits your grip perfectly. it then shrinks and flies into your inventory.\n")
             gun = False
             inventory_add("pistol")
-
+            
 
         elif working == "inventory":
             print(inventory)
@@ -450,7 +450,7 @@ def office(bonus):
     actions = ["search","read", "note", "leave", "yes"]
     while True:
         search = chance() + bonus[3]
-        if search >= 80:
+        if search >= 100:
             
             print("You see that worn and shredded papers are scattered everywhere, in fact, the only place that isn’t a mess is a single spot on the desk with a note.")
             time.sleep(3)
@@ -468,7 +468,7 @@ def office(bonus):
                 print("You exit the room.")
                 return
             else:
-                print("\nThe note says in crooked letters — It’s beautiful, no matter what, he continues to obey me, doing precisely what I want. I haven’t felt this powerful in years. So long as he holds my treasures, he'll nev... - it scrawls out into mere scribbles. \n")
+                print("\nThe note says in crooked letters — It’s beautiful, as he continues to obey my voice, I shall thrive. I haven’t felt this powerful in years. So long as he holds treasures... the treasures that tie, even denial shan't save h... - it scrawls out into mere scribbles. \n")
         else:
             print("You see that worn and shredded papers are scattered everywhere. Otherwise, nothing to report.")
             while True:
@@ -557,7 +557,8 @@ while game:
             print(f"Your current sanity is, {current_sanity}\n")
             while True:
                 try:
-                    room = input("Go into a room... Now. ").lower().strip()
+                    time.sleep(1)
+                    room = input("A voice in the back of your head says, 'Go into a room...' ").lower().strip()
                     if room not in locations:
                         raise TypeError("That wasn't an option.")
                 except:
@@ -617,6 +618,8 @@ while game:
                 current_hp = kit[1]
                 if current_hp <= 0:
                     beans = False
+                if "pistol" in inventory:
+                    gun = False
             if room == "office":
                 office(bonus)
             if room == "library":
