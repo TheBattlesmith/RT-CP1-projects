@@ -225,7 +225,7 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
 
     
 def boss_fight(gremlin,inventory,current_hp,ac,bonus, current_sanity):
-    gremlin_hp = 250
+    gremlin_hp = 350
     gremlin_ac = 60
     room = "m"
     m = chance() + bonus[4]
@@ -237,10 +237,10 @@ def boss_fight(gremlin,inventory,current_hp,ac,bonus, current_sanity):
 
             g_attack = chance()
             if g_attack >= ac:
-                current_hp -= (g_attack - ac)
+                current_hp -= (g_attack + 10 - ac)
                 print("\nThe gremlin lord strikes you\n")
                 print(f"You are now at -{current_hp}- hit points.")
-                current_sanity -= random.randint(1,2)
+                current_sanity -= random.randint(1,3)
                 print(f"\nYour sanity begins to crack, current sanity -{current_sanity}- ")
             else:
                 print("The gremlin lord attacks, but misses.")
@@ -312,7 +312,7 @@ def boss_fight(gremlin,inventory,current_hp,ac,bonus, current_sanity):
                         gremlin_hp -= (attack + 15 - gremlin_ac)
                     if fight == "pistol":
                         gremlin_hp -= (attack + 25 - gremlin_ac)
-                    print(f"You hit the gremlin is now at -{gremlin_hp}- hit points.")
+                    print(f"You hit the gremlin lord is now at -{gremlin_hp}- hit points.")
                 else:
                     print("You missed!")
             else:
@@ -330,10 +330,10 @@ def boss_fight(gremlin,inventory,current_hp,ac,bonus, current_sanity):
 
             g_attack = chance()
             if g_attack >= ac:
-                current_hp -= (g_attack - ac)
+                current_hp -= (g_attack + 10 - ac)
                 print("\nThe gremlin lord strikes you\n")
                 print(f"You are now at -{current_hp}- hit points.")
-                current_sanity -= random.randint(1,2)
+                current_sanity -= random.randint(1,3)
                 print(f"\nYour sanity begins to crack, current sanity -{current_sanity}- ")
             else:
                 print("The gremlin lord attacks, but misses.")
@@ -636,7 +636,7 @@ def library():
 
 # GAME PLAY
 
-
+gremlin_might = 0
 game = True
 
 while game:
@@ -651,7 +651,7 @@ while game:
     death = False
     bonus = bonuses_stats()
     ac = bonus[6]
-    hp_max = bonus[0]
+    hp_max = bonus[0] + (gremlin_might*5)
     current_hp = hp_max
     sanity_max = bonus[1]
     current_sanity = sanity_max
@@ -729,6 +729,7 @@ while game:
                     current_sanity = bed[2]
                 if "Gremlin lord's talisman" in inventory:
                     hp_max += 40
+                    gremlin_might += 1
                 if current_hp <= 0:
                     beans = False
             if room == "kitchen":
