@@ -54,7 +54,7 @@ def inventory_add(add):
 def bonuses_stats():
     hp = 60
     ac = 60
-    sanity = 20
+    sanity = 30
     accuracy = 0
     observation = 0
     stealth = 0
@@ -224,6 +224,123 @@ def gremlin_fight(gremlin,inventory,current_hp,ac,bonus):
                 return True, current_hp
 
     
+def boss_fight(gremlin,inventory,current_hp,ac,bonus, current_sanity):
+    gremlin_hp = 250
+    gremlin_ac = 60
+    room = "m"
+    m = chance() + bonus[4]
+    p_weapons = weapons(inventory)
+    time.sleep(3)
+    while room!= "main hall": 
+        if m <= 50 :
+            # GREMLIN'S TURN
+
+            g_attack = chance()
+            if g_attack >= ac:
+                current_hp -= (g_attack - ac)
+                print("\nThe gremlin lord strikes you\n")
+                print(f"You are now at -{current_hp}- hit points.")
+                current_sanity -= random.randint(1,2)
+                print(f"\nYour sanity begins to crack, current sanity -{current_sanity}- ")
+            else:
+                print("The gremlin lord attacks, but misses.")
+            if current_hp <= 0:
+                print("\n...The room goes dark as the gremlin lord's claws rake over your throat a horrid cackle rings in your ear before a voice says, 'shall we play once more'... and you die...\n")
+                death = "dead"
+                return True, current_hp, current_sanity
+
+            # PLAYER'S TURN
+            print("\nYour available actions are --- ", end="")
+            print(*p_weapons)
+            while True:
+                try:
+                    fight = input("\nWhat would you like to do/use? ").strip().lower()
+                    if fight not in p_weapons:
+                        raise TypeError("That wasn't an option.")
+                except:
+                    print("That wasn't an option.")
+                else:
+                    break
+
+            if fight != "run":
+                attack = chance() + bonus[2]
+                if attack >= gremlin_ac:
+                    if fight == "fists":
+                        gremlin_hp -= (attack - gremlin_ac)
+                    if fight == "sword":
+                        gremlin_hp -= (attack + 15 - gremlin_ac)
+                    if fight == "pistol":
+                        gremlin_hp -= (attack + 25 - gremlin_ac)
+                    print(f"You hit! the gremlin lord is now at -{gremlin_hp}- hit points.")
+                else:
+                    print("You missed!")
+            else:
+                print("You run out of the room and notice the gremlin lord seems unable to follow.")
+                room = "main hall"
+                return True, current_hp, current_sanity
+
+            if gremlin_hp <= 0:
+                print("\nThe evil creature crumples to the ground, dead! Your body tingles as you are forcefully ejected from the room... You might want to go back in though.")
+                print("The Gremlin Lord's tailsman appears in your pocket.")
+                inventory["Gremlin lord's talisman"] = "An odd trinket... it pulses with hidden power."
+                return False, current_hp,current_sanity
+
+
+            
+        if m >= 50 :
+
+
+            # PLAYER'S TURN
+            print("\nYour available actions are --- ", end="")
+            print(*p_weapons)
+            while True:
+                try:
+                    fight = input("\nWhat would you like to do/use? ").strip().lower()
+                    if fight not in p_weapons:
+                        raise TypeError("That wasn't an option.")
+                except:
+                    print("That wasn't an option.")
+                else:
+                    break
+
+            if fight != "run":
+                attack = chance() + bonus[2]
+                if attack >= gremlin_ac:
+                    if fight == "fists":
+                        gremlin_hp -= (attack - gremlin_ac)
+                    if fight == "sword":
+                        gremlin_hp -= (attack + 15 - gremlin_ac)
+                    if fight == "pistol":
+                        gremlin_hp -= (attack + 25 - gremlin_ac)
+                    print(f"You hit the gremlin is now at -{gremlin_hp}- hit points.")
+                else:
+                    print("You missed!")
+            else:
+                print("You run out of the room and notice the gremlin lord seems unable to follow.")
+                room = "main hall"
+                return True, current_hp,current_sanity
+            
+            if gremlin_hp <= 0:
+                print("\nThe evil creature crumples to the ground, dead! Your body tingles as you are forcefully ejected from the room... You might want to go back in though")
+                print("The Gremlin Lord's tailsman appears in your pocket.")
+                inventory["Gremlin lord's talisman"] = "An odd trinket... it pulses with hidden power."
+                return False, current_hp,current_sanity
+
+            # GREMLIN'S TURN
+
+            g_attack = chance()
+            if g_attack >= ac:
+                current_hp -= (g_attack - ac)
+                print("\nThe gremlin lord strikes you\n")
+                print(f"You are now at -{current_hp}- hit points.")
+                current_sanity -= random.randint(1,2)
+                print(f"\nYour sanity begins to crack, current sanity -{current_sanity}- ")
+            else:
+                print("The gremlin lord attacks, but misses.")
+            if current_hp <= 0:
+                print("\n...The room goes dark as the gremlin lord's claws rake over your throat a horrid cackle rings in your ear before a voice says, 'shall we play once more'... and you die...\n")
+                death = "dead"
+                return True, current_hp,current_sanity
 
 
 # ROOM FUNCTIONS
@@ -376,10 +493,10 @@ def bedroom(room, gremlin,inventory,current_hp,ac,bonus,current_sanity,sanity_ma
     
     while room == "bedroom":
         if gremlin:
-            print("\n\nThe room comfortable, warm, and decently lit. In fact, the only blemish to see is a short, yellow-eyed creature with green skin and pointy ears... You can tell it's a truly evil beast.\n\n")
+            print("\n\nThe room comfortable, warm, and decently lit. In fact, the only blemish to see is a large, yellow-eyed beast with green skin and pointy ears a bright stone hangs from its neck and a crown of horns sits atop its head... You can tell it's a truly evil beast.\n\n")
             time.sleep(3)
             
-            return gremlin_fight(gremlin,inventory,current_hp, ac,bonus )
+            return boss_fight(gremlin,inventory,current_hp, ac,bonus, current_sanity )
     
         else:
             print("\n\nThe room comfortable, warm, and decently lit. Other than that though, nothing much to report.\n\n")
@@ -610,6 +727,8 @@ while game:
                     gremlin2 = bed[0]
                     current_hp = bed[1]
                     current_sanity = bed[2]
+                if "Gremlin lord's talisman" in inventory:
+                    hp_max += 40
                 if current_hp <= 0:
                     beans = False
             if room == "kitchen":
